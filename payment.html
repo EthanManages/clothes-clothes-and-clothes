@@ -1,5 +1,7 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
@@ -19,6 +21,7 @@
 
     <p>Complete your family laundry request below.</p>
 
+
     <div class="cards">
 
         <div class="card">
@@ -29,9 +32,12 @@
 
             <p>Deliver To My Room</p>
 
-            <p><strong>£0.50</strong></p>
+            <p>
+                <strong>£0.50</strong>
+            </p>
 
         </div>
+
 
         <div class="card">
 
@@ -45,9 +51,13 @@
 
             <select id="paymentMethod">
 
-                <option value="Cash">💷 Cash</option>
+                <option value="Cash">
+                    💷 Cash
+                </option>
 
-                <option value="Family Payment">👨‍👩‍👧 Family Payment</option>
+                <option value="Family Payment">
+                    👨‍👩‍👧 Family Payment
+                </option>
 
             </select>
 
@@ -55,42 +65,223 @@
 
     </div>
 
+
     <h2>Total: £0.50</h2>
+
 
     <button onclick="completePayment()">
         ✅ Confirm Payment
     </button>
 
+
     <br><br>
+
 
     <button onclick="location.href='deliver.html'">
         ← Back To Delivery
     </button>
 
+
     <br><br>
+
 
     <button onclick="location.href='index.html'">
         🏠 Back Home
     </button>
 
 
-    <script>
+    <script type="module">
 
-        function completePayment() {
+        import {
+            initializeApp
+        } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
 
-            const method =
-                document.getElementById("paymentMethod").value;
 
-            alert(
-                "✅ PAYMENT CONFIRMED!\n\n" +
-                "💷 Amount: £0.50\n" +
-                "💳 Method: " + method + "\n\n" +
-                "🚚 Your delivery has been requested!"
-            );
+        import {
+            getAuth,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
 
-        }
+
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+
+
+        const firebaseConfig = {
+
+            apiKey:
+                "AIzaSyDQvPW7R8lHrmNI0bGwvRT4Sbg8K02t_3Q",
+
+            authDomain:
+                "clothes-clothes-and-clothes.firebaseapp.com",
+
+            projectId:
+                "clothes-clothes-and-clothes",
+
+            storageBucket:
+                "clothes-clothes-and-clothes.firebasestorage.app",
+
+            messagingSenderId:
+                "81788385223",
+
+            appId:
+                "1:81788385223:web:e7a86a452162c4d7aa8be2"
+
+        };
+
+
+        const app =
+            initializeApp(firebaseConfig);
+
+
+        const auth =
+            getAuth(app);
+
+
+        const db =
+            getFirestore(app);
+
+
+        let currentUser = null;
+
+
+        onAuthStateChanged(
+            auth,
+            (user) => {
+
+                currentUser = user;
+
+            }
+        );
+
+
+        window.completePayment =
+            async function () {
+
+                const method =
+                    document
+                        .getElementById("paymentMethod")
+                        .value;
+
+
+                if (!currentUser) {
+
+                    alert(
+                        "❌ Please log in before placing an order."
+                    );
+
+                    location.href =
+                        "login.html";
+
+                    return;
+
+                }
+
+
+                // Get the delivery details saved by deliver.html
+                const deliveryData =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "pendingDelivery"
+                        )
+                    );
+
+
+                if (!deliveryData) {
+
+                    alert(
+                        "❌ Your delivery details are missing. Please go back and fill them in again."
+                    );
+
+                    location.href =
+                        "deliver.html";
+
+                    return;
+
+                }
+
+
+                try {
+
+                    await addDoc(
+                        collection(
+                            db,
+                            "orders"
+                        ),
+                        {
+
+                            userId:
+                                currentUser.uid,
+
+                            userEmail:
+                                currentUser.email,
+
+                            room:
+                                deliveryData.room,
+
+                            clothes:
+                                deliveryData.clothes,
+
+                            notes:
+                                deliveryData.notes,
+
+                            paymentMethod:
+                                method,
+
+                            amount:
+                                0.50,
+
+                            status:
+                                "🆕 Order Received",
+
+                            createdAt:
+                                serverTimestamp()
+
+                        }
+                    );
+
+
+                    localStorage.removeItem(
+                        "pendingDelivery"
+                    );
+
+
+                    alert(
+                        "✅ PAYMENT CONFIRMED!\n\n" +
+                        "💷 Amount: £0.50\n" +
+                        "💳 Method: " + method + "\n\n" +
+                        "🚚 Your delivery has been requested!"
+                    );
+
+
+                    location.href =
+                        "index.html";
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Firestore error:",
+                        error
+                    );
+
+
+                    alert(
+                        "❌ Order could not be saved.\n\n" +
+                        error.message
+                    );
+
+                }
+
+            };
 
     </script>
 
 </body>
+
 </html>
+```
