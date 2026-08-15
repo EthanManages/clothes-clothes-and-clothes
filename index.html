@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Clothes Clothes & Clothes</title>
+
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
@@ -16,114 +20,234 @@
 
     <p>Your family's personal laundry service.</p>
 
-    <button onclick="location.href='collect.html'">🧺 Collect My Clothes</button>
+
+    <button onclick="location.href='collect.html'">
+        🧺 Collect My Clothes
+    </button>
 
     <button onclick="location.href='deliver.html'">
-    🚚 Deliver To My Room
-</button>
-    <button id="enableNotifications">🔔 Enable Notifications</button>
-<button onclick="location.href='login.html'">
-    🔐 Login
-</button>
-        <p>Simple. Easy. Family-only.</p>
-<h2>How It Works</h2>
+        🚚 Deliver To My Room
+    </button>
 
-<div class="cards">
+    <button id="enableNotifications">
+        🔔 Enable Notifications
+    </button>
 
-    <div class="card">
-        <div class="icon">🧺</div>
-        <h3>We Collect</h3>
-        <p>Put your clothes ready and I'll collect them.</p>
+    <button onclick="location.href='login.html'">
+        🔐 Login
+    </button>
+
+
+    <p>Simple. Easy. Family-only.</p>
+
+
+    <h2>How It Works</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="icon">🧺</div>
+
+            <h3>We Collect</h3>
+
+            <p>
+                Put your clothes ready and I'll collect them.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🧼</div>
+
+            <h3>We Wash</h3>
+
+            <p>
+                Your clothes get washed and ready to go.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🚚</div>
+
+            <h3>We Deliver</h3>
+
+            <p>
+                I'll bring your clean clothes back to your room.
+            </p>
+
+        </div>
+
     </div>
-
-    <div class="card">
-        <div class="icon">🧼</div>
-        <h3>We Wash</h3>
-        <p>Your clothes get washed and ready to go.</p>
-    </div>
-
-    <div class="card">
-        <div class="icon">🚚</div>
-        <h3>We Deliver</h3>
-        <p>I'll bring your clean clothes back to your room.</p>
-    </div>
-
-</div>
-
 
 
     <h2>Delivery</h2>
-    <p>Delivery is <strong>£0.50</strong>.</p>
 
-    <button>💳 Continue to Payment</button>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
-  import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-messaging.js";
+    <p>
+        Delivery is <strong>£0.50</strong>.
+    </p>
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyDQvPW7R8lHrmNI0bGwvRT4Sbg8K02t_3Q",
-    authDomain: "clothes-clothes-and-clothes.firebaseapp.com",
-    projectId: "clothes-clothes-and-clothes",
-    storageBucket: "clothes-clothes-and-clothes.firebasestorage.app",
-    messagingSenderId: "81788385223",
-    appId: "1:81788385223:web:e7a86a452162c4d7aa8be2"
-  };
+    <button>
+        💳 Continue to Payment
+    </button>
 
-  const app = initializeApp(firebaseConfig);
-  const messaging = getMessaging(app);
-<button id="enableNotifications">
-  🔔 Enable Notifications
-</button>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
-  import {
-    getMessaging,
-    getToken,
-    onMessage
-  } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-messaging.js";
+    <script type="module">
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyDQvPW7R8lHrmNI0bGwvRT4Sbg8K02t_3Q",
-    authDomain: "clothes-clothes-and-clothes.firebaseapp.com",
-    projectId: "clothes-clothes-and-clothes",
-    storageBucket: "clothes-clothes-and-clothes.firebasestorage.app",
-    messagingSenderId: "81788385223",
-    appId: "1:81788385223:web:e7a86a452162c4d7aa8be2"
-  };
+        import {
+            initializeApp
+        } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
 
-  const app = initializeApp(firebaseConfig);
-  const messaging = getMessaging(app);
+        import {
+            getMessaging,
+            getToken,
+            onMessage
+        } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-messaging.js";
 
-  document
-    .getElementById("enableNotifications")
-    .addEventListener("click", async () => {
-      try {
-        const permission = await Notification.requestPermission();
 
-        if (permission !== "granted") {
-          alert("Notifications were not allowed.");
-          return;
-        }
+        const firebaseConfig = {
 
-        const token = await getToken(messaging, {
-          vapidKey:
-            "BL4BUauC9Eg0PwssGVM5nJY3ewnfCjlij2NQjN5d-RHt2tL02jF199Zvu9HC6-AiEtCBfPNeDZccKm_LrrIIg_c"
-        });
+            apiKey:
+                "AIzaSyDQvPW7R8lHrmNI0bGwvRT4Sbg8K02t_3Q",
 
-        console.log("FCM token:", token);
-        alert("Notifications are enabled! ✅");
-      } catch (error) {
-        console.error(error);
-        alert("Something went wrong. Check the console.");
-      }
-    });
+            authDomain:
+                "clothes-clothes-and-clothes.firebaseapp.com",
 
-  onMessage(messaging, (payload) => {
-    console.log("Notification received:", payload);
-  });
-</script>
-  
-</script>
+            projectId:
+                "clothes-clothes-and-clothes",
+
+            storageBucket:
+                "clothes-clothes-and-clothes.firebasestorage.app",
+
+            messagingSenderId:
+                "81788385223",
+
+            appId:
+                "1:81788385223:web:e7a86a452162c4d7aa8be2"
+
+        };
+
+
+        const app =
+            initializeApp(firebaseConfig);
+
+        const messaging =
+            getMessaging(app);
+
+
+        const notificationButton =
+            document.getElementById(
+                "enableNotifications"
+            );
+
+
+        notificationButton.addEventListener(
+            "click",
+            async () => {
+
+                try {
+
+                    const permission =
+                        await Notification.requestPermission();
+
+
+                    if (
+                        permission !== "granted"
+                    ) {
+
+                        alert(
+                            "❌ Notifications were not allowed."
+                        );
+
+                        return;
+
+                    }
+
+
+                    const registration =
+                        await navigator.serviceWorker.register(
+                            "/firebase-messaging-sw.js"
+                        );
+
+
+                    const token =
+                        await getToken(
+                            messaging,
+                            {
+                                vapidKey:
+                                    "BL4BUauC9Eg0PwssGVM5nJY3ewnfCjlij2NQjN5d-RHt2tL02jF199Zvu9HC6-AiEtCBfPNeDZccKm_LrrIIg_c",
+
+                                serviceWorkerRegistration:
+                                    registration
+                            }
+                        );
+
+
+                    if (!token) {
+
+                        alert(
+                            "❌ Firebase couldn't register this device."
+                        );
+
+                        return;
+
+                    }
+
+
+                    console.log(
+                        "FCM TOKEN:",
+                        token
+                    );
+
+
+                    localStorage.setItem(
+                        "fcmToken",
+                        token
+                    );
+
+
+                    alert(
+                        "✅ Notifications are enabled!"
+                    );
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Notification error:",
+                        error
+                    );
+
+
+                    alert(
+                        "❌ Notification setup failed. Check the console."
+                    );
+
+                }
+
+            }
+        );
+
+
+        onMessage(
+            messaging,
+            (payload) => {
+
+                console.log(
+                    "Notification received:",
+                    payload
+                );
+
+            }
+        );
+
+    </script>
+
 </body>
+
 </html>
