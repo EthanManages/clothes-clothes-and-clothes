@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -61,15 +62,17 @@
             text-align: left;
         }
 
-        .user-card h3 {
-            margin-top: 0;
+        .order-card {
+            background: rgba(245,245,245,0.9);
+            padding: 25px;
+            border-radius: 22px;
+            margin: 20px 0;
         }
 
-        .user-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 15px;
+        .order-status {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px 0;
         }
 
         .danger {
@@ -86,32 +89,6 @@
 
         .success:hover {
             background: #27ae60;
-        }
-
-        .order-card {
-            background: rgba(245,245,245,0.9);
-            padding: 25px;
-            border-radius: 22px;
-            margin: 20px 0;
-        }
-
-        .order-status {
-            font-size: 20px;
-            font-weight: bold;
-            margin: 15px 0;
-        }
-
-        .input-group {
-            margin: 15px 0;
-        }
-
-        .input-group input,
-        .input-group select {
-            width: 90%;
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px solid #ccc;
-            font-size: 16px;
         }
 
         .admin-nav {
@@ -141,8 +118,6 @@
 
     </div>
 
-
-    <!-- NAVIGATION -->
 
     <div class="admin-nav">
 
@@ -236,68 +211,55 @@
 
     <div class="admin-section" id="usersSection">
 
-        <h2>👥 Manage Family Accounts</h2>
+        <h2>👥 Family Accounts</h2>
 
         <p>
-            Add, rename, change passwords, or remove accounts.
+            Family accounts are managed securely through Firebase Authentication.
         </p>
 
 
-        <h3>➕ Add New Account</h3>
+        <div class="user-card">
 
-        <div class="input-group">
+            <h3>👑 Admin</h3>
 
-            <input
-                type="text"
-                id="newUsername"
-                placeholder="New username"
-            >
+            <p>
+                lowkeychamber@gmail.com
+            </p>
 
         </div>
 
 
-        <div class="input-group">
+        <div class="user-card">
 
-            <input
-                type="password"
-                id="newPassword"
-                placeholder="New password"
-            >
+            <h3>👩 Mum</h3>
 
-        </div>
-
-
-        <div class="input-group">
-
-            <select id="newRole">
-
-                <option value="user">
-                    👤 Family Member
-                </option>
-
-                <option value="admin">
-                    🔐 Admin
-                </option>
-
-            </select>
+            <p>
+                mumclothes@gmail.com
+            </p>
 
         </div>
 
 
-        <button
-            class="success"
-            onclick="addUser()"
-        >
-            ➕ Create Account
-        </button>
+        <div class="user-card">
+
+            <h3>👨 Dad</h3>
+
+            <p>
+                dadclothes@gmail.com
+            </p>
+
+        </div>
 
 
-        <hr>
+        <div class="user-card">
 
+            <h3>👧 Hazel</h3>
 
-        <h3>📋 Existing Accounts</h3>
+            <p>
+                hazelclothes@gmail.com
+            </p>
 
-        <div id="users"></div>
+        </div>
 
     </div>
 
@@ -311,7 +273,11 @@
 
         <h2>📋 Manage Orders</h2>
 
-        <div id="orders"></div>
+        <div id="orders">
+
+            <h3>⏳ Loading orders...</h3>
+
+        </div>
 
     </div>
 
@@ -326,24 +292,11 @@
         <h2>⚙️ Admin Settings</h2>
 
         <p>
-            Manage your website from here.
+            Your orders are now stored in Firebase Cloud Firestore.
         </p>
-
-        <button onclick="displayUsers()">
-            🔄 Refresh Users
-        </button>
 
         <button onclick="displayOrders()">
             🔄 Refresh Orders
-        </button>
-
-        <br><br>
-
-        <button
-            class="danger"
-            onclick="clearCompletedOrders()"
-        >
-            🗑️ Delete Completed Orders
         </button>
 
     </div>
@@ -361,785 +314,679 @@
     </button>
 
 
-    <script>
+    <script type="module">
+
+        import {
+            initializeApp
+        } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+
+
+        import {
+            getAuth,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+
+
+        import {
+            getFirestore,
+            collection,
+            onSnapshot,
+            updateDoc,
+            deleteDoc,
+            doc,
+            query,
+            orderBy
+        } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+
+
+        const firebaseConfig = {
+
+            apiKey:
+                "AIzaSyDQvPW7R8lHrmNI0bGwvRT4Sbg8K02t_3Q",
+
+            authDomain:
+                "clothes-clothes-and-clothes.firebaseapp.com",
+
+            projectId:
+                "clothes-clothes-and-clothes",
+
+            storageBucket:
+                "clothes-clothes-and-clothes.firebasestorage.app",
+
+            messagingSenderId:
+                "81788385223",
+
+            appId:
+                "1:81788385223:web:e7a86a452162c4d7aa8be2"
+
+        };
+
+
+        const app =
+            initializeApp(firebaseConfig);
+
+
+        const auth =
+            getAuth(app);
+
+
+        const db =
+            getFirestore(app);
+
+
+        const ADMIN_EMAIL =
+            "lowkeychamber@gmail.com";
+
 
         /* =========================
            SECURITY CHECK
         ========================= */
 
-        if (
-            localStorage.getItem("adminLoggedIn")
-            !== "true"
-        ) {
+        onAuthStateChanged(
+            auth,
+            (user) => {
 
-            location.href = "login.html";
+                if (
+                    !user ||
+                    user.email.toLowerCase() !==
+                    ADMIN_EMAIL
+                ) {
 
-        }
+                    location.href =
+                        "login.html";
 
-
-        /* =========================
-           ACCOUNTS
-        ========================= */
-
-        function getAccounts() {
-
-            return JSON.parse(
-                localStorage.getItem("accounts")
-            ) || {};
-
-        }
-
-
-        function saveAccounts(accounts) {
-
-            localStorage.setItem(
-                "accounts",
-                JSON.stringify(accounts)
-            );
-
-        }
-
-
-        function displayUsers() {
-
-            const accounts =
-                getAccounts();
-
-            const container =
-                document.getElementById("users");
-
-            container.innerHTML = "";
-
-
-            Object.keys(accounts).forEach(
-                username => {
-
-                    const account =
-                        accounts[username];
-
-
-                    const card =
-                        document.createElement("div");
-
-                    card.className =
-                        "user-card";
-
-
-                    card.innerHTML = `
-
-                        <h3>
-                            👤 ${username}
-                        </h3>
-
-                        <p>
-                            Role:
-                            <strong>
-                                ${account.role}
-                            </strong>
-                        </p>
-
-                        <div class="user-actions">
-
-                            <button
-                                onclick="changePassword('${username}')"
-                            >
-                                🔑 Change Password
-                            </button>
-
-                            <button
-                                onclick="renameUser('${username}')"
-                            >
-                                ✏️ Rename
-                            </button>
-
-                            ${
-                                username !== "admin"
-                                ? `
-                                <button
-                                    class="danger"
-                                    onclick="deleteUser('${username}')"
-                                >
-                                    🗑️ Delete
-                                </button>
-                                `
-                                : ""
-                            }
-
-                        </div>
-
-                    `;
-
-
-                    container.appendChild(card);
+                    return;
 
                 }
-            );
-
-        }
 
 
-        function addUser() {
-
-            const username =
-                document
-                    .getElementById("newUsername")
-                    .value
-                    .trim();
-
-            const password =
-                document
-                    .getElementById("newPassword")
-                    .value;
-
-            const role =
-                document
-                    .getElementById("newRole")
-                    .value;
-
-
-            if (
-                username === "" ||
-                password === ""
-            ) {
-
-                alert(
-                    "⚠️ Enter a username and password!"
-                );
-
-                return;
+                displayOrders();
 
             }
-
-
-            const accounts =
-                getAccounts();
-
-
-            if (accounts[username]) {
-
-                alert(
-                    "❌ That username already exists!"
-                );
-
-                return;
-
-            }
-
-
-            accounts[username] = {
-
-                password: password,
-
-                role: role
-
-            };
-
-
-            saveAccounts(accounts);
-
-
-            document
-                .getElementById("newUsername")
-                .value = "";
-
-            document
-                .getElementById("newPassword")
-                .value = "";
-
-
-            displayUsers();
-
-
-            alert(
-                "✅ Account created!"
-            );
-
-        }
-
-
-        function changePassword(username) {
-
-            const newPassword =
-                prompt(
-                    "🔑 Enter a new password for " +
-                    username + ":"
-                );
-
-
-            if (
-                newPassword === null ||
-                newPassword === ""
-            ) {
-
-                return;
-
-            }
-
-
-            const accounts =
-                getAccounts();
-
-
-            accounts[username].password =
-                newPassword;
-
-
-            saveAccounts(accounts);
-
-
-            alert(
-                "✅ Password changed!"
-            );
-
-        }
-
-
-        function renameUser(oldUsername) {
-
-            const newUsername =
-                prompt(
-                    "✏️ Enter the new username:",
-                    oldUsername
-                );
-
-
-            if (
-                newUsername === null ||
-                newUsername.trim() === ""
-            ) {
-
-                return;
-
-            }
-
-
-            const accounts =
-                getAccounts();
-
-
-            if (
-                accounts[newUsername]
-            ) {
-
-                alert(
-                    "❌ That username already exists!"
-                );
-
-                return;
-
-            }
-
-
-            accounts[newUsername] =
-                accounts[oldUsername];
-
-
-            delete accounts[oldUsername];
-
-
-            saveAccounts(accounts);
-
-
-            if (
-                localStorage.getItem(
-                    "userName"
-                ) === oldUsername
-            ) {
-
-                localStorage.setItem(
-                    "userName",
-                    newUsername
-                );
-
-            }
-
-
-            displayUsers();
-
-
-            alert(
-                "✅ Username changed!"
-            );
-
-        }
-
-
-        function deleteUser(username) {
-
-            if (
-                username === "admin"
-            ) {
-
-                alert(
-                    "❌ The main admin account cannot be deleted."
-                );
-
-                return;
-
-            }
-
-
-            if (
-                !confirm(
-                    "Delete the account '" +
-                    username +
-                    "'?"
-                )
-            ) {
-
-                return;
-
-            }
-
-
-            const accounts =
-                getAccounts();
-
-
-            delete accounts[username];
-
-
-            saveAccounts(accounts);
-
-
-            displayUsers();
-
-
-            alert(
-                "🗑️ Account deleted."
-            );
-
-        }
+        );
 
 
         /* =========================
            ORDERS
         ========================= */
 
-        function getOrders() {
-
-            return JSON.parse(
-                localStorage.getItem("orders")
-            ) || [];
-
-        }
+        let unsubscribeOrders = null;
 
 
         function displayOrders() {
 
-            const orders =
-                getOrders();
-
             const container =
                 document.getElementById("orders");
 
-            container.innerHTML = "";
+
+            container.innerHTML =
+                "<h3>⏳ Loading orders...</h3>";
 
 
-            document.getElementById("total")
-                .innerText =
+            if (unsubscribeOrders) {
+
+                unsubscribeOrders();
+
+            }
+
+
+            const ordersQuery =
+                query(
+                    collection(
+                        db,
+                        "orders"
+                    ),
+                    orderBy(
+                        "createdAt",
+                        "desc"
+                    )
+                );
+
+
+            unsubscribeOrders =
+                onSnapshot(
+                    ordersQuery,
+                    (snapshot) => {
+
+                        const orders =
+                            snapshot.docs.map(
+                                document => ({
+
+                                    id:
+                                        document.id,
+
+                                    ...document.data()
+
+                                })
+                            );
+
+
+                        updateStatistics(
+                            orders
+                        );
+
+
+                        container.innerHTML = "";
+
+
+                        if (
+                            orders.length === 0
+                        ) {
+
+                            container.innerHTML =
+                                "<h3>📭 No orders yet.</h3>";
+
+                            return;
+
+                        }
+
+
+                        orders.forEach(
+                            (order, index) => {
+
+                                const card =
+                                    document.createElement(
+                                        "div"
+                                    );
+
+
+                                card.className =
+                                    "order-card";
+
+
+                                let action = "";
+
+
+                                if (
+                                    order.status ===
+                                    "🆕 Order Received"
+                                ) {
+
+                                    action = `
+
+                                        <button
+                                            class="success"
+                                            onclick="
+                                                changeStatus(
+                                                    '${order.id}',
+                                                    '🟡 Collected'
+                                                )
+                                            "
+                                        >
+                                            🧺 Mark As Collected
+                                        </button>
+
+                                    `;
+
+                                }
+
+
+                                else if (
+                                    order.status ===
+                                    "🟡 Collected"
+                                ) {
+
+                                    action = `
+
+                                        <button
+                                            onclick="
+                                                changeStatus(
+                                                    '${order.id}',
+                                                    '🧼 Washed Clothes'
+                                                )
+                                            "
+                                        >
+                                            🧼 Mark As Washed
+                                        </button>
+
+                                    `;
+
+                                }
+
+
+                                else if (
+                                    order.status ===
+                                    "🧼 Washed Clothes"
+                                ) {
+
+                                    action = `
+
+                                        <button
+                                            onclick="
+                                                changeStatus(
+                                                    '${order.id}',
+                                                    '🟢 Ready for Pickup'
+                                                )
+                                            "
+                                        >
+                                            📦 Put In Family Room
+                                        </button>
+
+                                    `;
+
+                                }
+
+
+                                else if (
+                                    order.status ===
+                                    "🟢 Ready for Pickup"
+                                ) {
+
+                                    action = `
+
+                                        <button
+                                            class="success"
+                                            onclick="
+                                                changeStatus(
+                                                    '${order.id}',
+                                                    '✅ Picked Up'
+                                                )
+                                            "
+                                        >
+                                            ✅ Mark As Picked Up
+                                        </button>
+
+                                    `;
+
+                                }
+
+
+                                else if (
+                                    order.status ===
+                                    "✅ Picked Up"
+                                ) {
+
+                                    action = `
+
+                                        <p>
+                                            🎉 Order complete!
+                                        </p>
+
+                                        <button
+                                            class="danger"
+                                            onclick="
+                                                deleteOrder(
+                                                    '${order.id}'
+                                                )
+                                            "
+                                        >
+                                            🗑️ Delete Order
+                                        </button>
+
+                                    `;
+
+                                }
+
+
+                                card.innerHTML = `
+
+                                    <div class="icon">
+                                        👕
+                                    </div>
+
+                                    <h3>
+                                        Order #${index + 1}
+                                    </h3>
+
+                                    <p>
+                                        👤
+                                        <strong>
+                                            ${
+                                                order.userEmail ||
+                                                "Family Member"
+                                            }
+                                        </strong>
+                                    </p>
+
+                                    <p>
+                                        👕
+                                        ${
+                                            order.clothes ||
+                                            "No clothes details"
+                                        }
+                                    </p>
+
+                                    <p>
+                                        🏠 Room:
+                                        ${
+                                            order.room ||
+                                            "No room provided"
+                                        }
+                                    </p>
+
+                                    <p>
+                                        📝 Notes:
+                                        ${
+                                            order.notes ||
+                                            "None"
+                                        }
+                                    </p>
+
+                                    <p>
+                                        💳 Payment:
+                                        ${
+                                            order.paymentMethod ||
+                                            "Not specified"
+                                        }
+                                    </p>
+
+                                    <p>
+                                        💷 Amount:
+                                        £${
+                                            Number(
+                                                order.amount || 0
+                                            ).toFixed(2)
+                                        }
+                                    </p>
+
+                                    <div class="order-status">
+                                        ${
+                                            order.status ||
+                                            "🆕 Order Received"
+                                        }
+                                    </div>
+
+                                    ${action}
+
+                                `;
+
+
+                                container.appendChild(
+                                    card
+                                );
+
+                            }
+                        );
+
+                    },
+
+
+                    (error) => {
+
+                        console.error(
+                            "Firestore orders error:",
+                            error
+                        );
+
+
+                        container.innerHTML =
+                            "<h3>❌ Could not load orders.</h3>";
+
+                    }
+                );
+
+        }
+
+
+        function updateStatistics(
+            orders
+        ) {
+
+            document.getElementById(
+                "total"
+            ).innerText =
                 orders.length;
 
 
-            document.getElementById("collected")
-                .innerText =
+            document.getElementById(
+                "collected"
+            ).innerText =
                 orders.filter(
-                    o =>
-                    o.status ===
+                    order =>
+                    order.status ===
                     "🟡 Collected"
                 ).length;
 
 
-            document.getElementById("washed")
-                .innerText =
+            document.getElementById(
+                "washed"
+            ).innerText =
                 orders.filter(
-                    o =>
-                    o.status ===
+                    order =>
+                    order.status ===
                     "🧼 Washed Clothes"
                 ).length;
 
 
-            document.getElementById("ready")
-                .innerText =
+            document.getElementById(
+                "ready"
+            ).innerText =
                 orders.filter(
-                    o =>
-                    o.status ===
+                    order =>
+                    order.status ===
                     "🟢 Ready for Pickup"
                 ).length;
 
 
-            document.getElementById("completed")
-                .innerText =
+            document.getElementById(
+                "completed"
+            ).innerText =
                 orders.filter(
-                    o =>
-                    o.status ===
+                    order =>
+                    order.status ===
                     "✅ Picked Up"
                 ).length;
 
+        }
 
-            if (
-                orders.length === 0
+
+        window.changeStatus =
+            async function (
+                orderId,
+                newStatus
             ) {
 
-                container.innerHTML =
-                    "<h3>📭 No orders yet.</h3>";
+                try {
 
-                return;
-
-            }
-
-
-            orders.forEach(
-                (order, index) => {
-
-                    const card =
-                        document.createElement(
-                            "div"
-                        );
-
-                    card.className =
-                        "order-card";
+                    await updateDoc(
+                        doc(
+                            db,
+                            "orders",
+                            orderId
+                        ),
+                        {
+                            status:
+                                newStatus
+                        }
+                    );
 
 
-                    let action = "";
+                    console.log(
+                        "Order status updated:",
+                        newStatus
+                    );
 
 
-                    if (
-                        order.status ===
-                        "🟡 Collected"
-                    ) {
+                } catch (error) {
 
-                        action = `
-
-                            <button onclick="
-                                changeStatus(
-                                    ${order.id},
-                                    '🧼 Washed Clothes'
-                                )
-                            ">
-                                🧼 Mark As Washed
-                            </button>
-
-                        `;
-
-                    }
+                    console.error(
+                        error
+                    );
 
 
-                    else if (
-                        order.status ===
-                        "🧼 Washed Clothes"
-                    ) {
-
-                        action = `
-
-                            <button onclick="
-                                changeStatus(
-                                    ${order.id},
-                                    '🟢 Ready for Pickup'
-                                )
-                            ">
-                                📦 Put In Family Room
-                            </button>
-
-                        `;
-
-                    }
-
-
-                    else if (
-                        order.status ===
-                        "🟢 Ready for Pickup"
-                    ) {
-
-                        action = `
-
-                            <p>
-                                📍 Waiting for pickup...
-                            </p>
-
-                        `;
-
-                    }
-
-
-                    else if (
-                        order.status ===
-                        "✅ Picked Up"
-                    ) {
-
-                        action = `
-
-                            <p>
-                                🎉 Order complete!
-                            </p>
-
-                            <button
-                                class="danger"
-                                onclick="
-                                    deleteOrder(
-                                        ${order.id}
-                                    )
-                                "
-                            >
-                                🗑️ Delete Order
-                            </button>
-
-                        `;
-
-                    }
-
-
-                    card.innerHTML = `
-
-                        <div class="icon">
-                            👕
-                        </div>
-
-                        <h3>
-                            Order #${index + 1}
-                        </h3>
-
-                        <p>
-                            👤
-                            <strong>
-                                ${order.name}
-                            </strong>
-                        </p>
-
-                        <p>
-                            👕 ${order.clothes}
-                        </p>
-
-                        <p>
-                            🏠 Collect from:
-                            ${order.room}
-                        </p>
-
-                        <div class="order-status">
-                            ${order.status}
-                        </div>
-
-                        ${action}
-
-                    `;
-
-
-                    container.appendChild(card);
+                    alert(
+                        "❌ Could not update the order."
+                    );
 
                 }
-            );
 
-        }
-
-
-        function changeStatus(
-            id,
-            newStatus
-        ) {
-
-            const orders =
-                getOrders();
+            };
 
 
-            const order =
-                orders.find(
-                    order =>
-                    order.id === id
-                );
-
-
-            if (!order) return;
-
-
-            order.status =
-                newStatus;
-
-
-            localStorage.setItem(
-                "orders",
-                JSON.stringify(
-                    orders
-                )
-            );
-
-
-            displayOrders();
-
-        }
-
-
-        function deleteOrder(id) {
-
-            if (
-                !confirm(
-                    "Delete this completed order?"
-                )
+        window.deleteOrder =
+            async function (
+                orderId
             ) {
 
-                return;
-
-            }
-
-
-            let orders =
-                getOrders();
+                const confirmed =
+                    confirm(
+                        "Delete this completed order?"
+                    );
 
 
-            orders =
-                orders.filter(
-                    order =>
-                    order.id !== id
-                );
+                if (!confirmed) {
+
+                    return;
+
+                }
 
 
-            localStorage.setItem(
-                "orders",
-                JSON.stringify(
-                    orders
-                )
-            );
+                try {
+
+                    await deleteDoc(
+                        doc(
+                            db,
+                            "orders",
+                            orderId
+                        )
+                    );
 
 
-            displayOrders();
+                } catch (error) {
 
-        }
-
-
-        function clearCompletedOrders() {
-
-            if (
-                !confirm(
-                    "Delete ALL completed orders?"
-                )
-            ) {
-
-                return;
-
-            }
+                    console.error(
+                        error
+                    );
 
 
-            let orders =
-                getOrders();
+                    alert(
+                        "❌ Could not delete the order."
+                    );
 
+                }
 
-            orders =
-                orders.filter(
-                    order =>
-                    order.status !==
-                    "✅ Picked Up"
-                );
-
-
-            localStorage.setItem(
-                "orders",
-                JSON.stringify(
-                    orders
-                )
-            );
-
-
-            displayOrders();
-
-        }
+            };
 
 
         /* =========================
            NAVIGATION
         ========================= */
 
-        function showSection(section) {
-
-            const users =
-                document.getElementById(
-                    "usersSection"
-                );
-
-            const orders =
-                document.getElementById(
-                    "ordersSection"
-                );
-
-            const settings =
-                document.getElementById(
-                    "settingsSection"
-                );
-
-
-            users.style.display =
-                "none";
-
-            orders.style.display =
-                "none";
-
-            settings.style.display =
-                "none";
-
-
-            if (
-                section === "users"
+        window.showSection =
+            function (
+                section
             ) {
+
+                const users =
+                    document.getElementById(
+                        "usersSection"
+                    );
+
+                const orders =
+                    document.getElementById(
+                        "ordersSection"
+                    );
+
+                const settings =
+                    document.getElementById(
+                        "settingsSection"
+                    );
+
 
                 users.style.display =
-                    "block";
-
-            }
-
-
-            if (
-                section === "orders"
-            ) {
+                    "none";
 
                 orders.style.display =
-                    "block";
-
-            }
-
-
-            if (
-                section === "settings"
-            ) {
+                    "none";
 
                 settings.style.display =
-                    "block";
-
-            }
-
-        }
+                    "none";
 
 
-        function logout() {
+                if (
+                    section === "users"
+                ) {
 
-            localStorage.removeItem(
-                "adminLoggedIn"
-            );
+                    users.style.display =
+                        "block";
 
-            localStorage.removeItem(
-                "loggedIn"
-            );
-
-            localStorage.removeItem(
-                "userName"
-            );
+                }
 
 
-            location.href =
-                "login.html";
+                if (
+                    section === "orders"
+                ) {
 
-        }
+                    orders.style.display =
+                        "block";
+
+                }
+
+
+                if (
+                    section === "settings"
+                ) {
+
+                    settings.style.display =
+                        "block";
+
+                }
+
+            };
+
+
+        /* =========================
+           LOGOUT
+        ========================= */
+
+        window.logout =
+            async function () {
+
+                try {
+
+                    await signOut(
+                        auth
+                    );
+
+
+                    localStorage.removeItem(
+                        "adminLoggedIn"
+                    );
+
+                    localStorage.removeItem(
+                        "loggedIn"
+                    );
+
+                    localStorage.removeItem(
+                        "userName"
+                    );
+
+                    localStorage.removeItem(
+                        "userRole"
+                    );
+
+
+                    location.href =
+                        "login.html";
+
+
+                } catch (error) {
+
+                    console.error(
+                        error
+                    );
+
+                    alert(
+                        "❌ Could not log out."
+                    );
+
+                }
+
+            };
 
 
         /* =========================
            START
         ========================= */
 
-        displayUsers();
-
-        displayOrders();
-
-        showSection("users");
+        window.showSection(
+            "users"
+        );
 
     </script>
 
 </body>
 
 </html>
+```
