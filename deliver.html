@@ -1,5 +1,7 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
@@ -17,7 +19,10 @@
 
     <h2>Fresh Clothes. Straight To Your Room.</h2>
 
-    <p>Fill this in and I'll bring your clean clothes to you.</p>
+    <p>
+        Fill this in and I'll bring your clean clothes to you.
+    </p>
+
 
     <div class="cards">
 
@@ -35,6 +40,7 @@
 
         </div>
 
+
         <div class="card">
 
             <div class="icon">👕</div>
@@ -47,6 +53,7 @@
             ></textarea>
 
         </div>
+
 
         <div class="card">
 
@@ -63,14 +70,21 @@
 
     </div>
 
+
     <h2>Delivery</h2>
 
-    <p>Delivery is <strong>£0.50</strong>.</p>
+    <p>
+        Delivery is <strong>£0.50</strong>.
+    </p>
+
 
     <button onclick="goToPayment()">
-    🚚 Continue To Payment — £0.50
-</button>
+        🚚 Continue To Payment — £0.50
+    </button>
+
+
     <br><br>
+
 
     <button onclick="location.href='index.html'">
         🏠 Back Home
@@ -78,31 +92,71 @@
 
 
     <script>
-function goToPayment() {
-    location.href = "payment.html";
-}
-        function requestDelivery() {
 
-            const room = document.getElementById("room").value;
-            const clothes = document.getElementById("clothes").value;
+        function goToPayment() {
 
-            if (room === "" || clothes === "") {
+            const room =
+                document
+                    .getElementById("room")
+                    .value
+                    .trim();
 
-                alert("⚠️ Please fill in your room and clothes.");
+
+            const clothes =
+                document
+                    .getElementById("clothes")
+                    .value
+                    .trim();
+
+
+            const notes =
+                document
+                    .getElementById("notes")
+                    .value
+                    .trim();
+
+
+            if (
+                room === "" ||
+                clothes === ""
+            ) {
+
+                alert(
+                    "⚠️ Please fill in your room and clothes."
+                );
 
                 return;
+
             }
 
-            alert(
-                "✅ Delivery Requested!\n\n" +
-                "🏠 Room: " + room + "\n" +
-                "👕 Clothes: " + clothes + "\n\n" +
-                "💷 Delivery: £0.50"
+
+            const deliveryData = {
+
+                room: room,
+
+                clothes: clothes,
+
+                notes: notes
+
+            };
+
+
+            localStorage.setItem(
+                "pendingDelivery",
+                JSON.stringify(
+                    deliveryData
+                )
             );
+
+
+            location.href =
+                "clothes-clothes-and-clothes_payment.html";
 
         }
 
     </script>
 
 </body>
+
 </html>
+```
