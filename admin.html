@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Clothes Clothes & Clothes</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .admin-header {
+            margin-bottom: 30px;
+        }
+
+        .dashboard {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 30px auto;
+            max-width: 1000px;
+        }
+
+        .stat {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 18px;
+            min-width: 150px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .stat-icon {
+            font-size: 35px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .admin-section {
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            border-radius: 22px;
+            max-width: 900px;
+            margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .user-card {
+            background: rgba(245,245,245,0.9);
+            padding: 20px;
+            border-radius: 18px;
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .user-card h3 {
+            margin-top: 0;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .danger {
+            background: #ff4d4d;
+        }
+
+        .danger:hover {
+            background: #cc3333;
+        }
+
+        .success {
+            background: #2ecc71;
+        }
+
+        .success:hover {
+            background: #27ae60;
+        }
+
+        .order-card {
+            background: rgba(245,245,245,0.9);
+            padding: 25px;
+            border-radius: 22px;
+            margin: 20px 0;
+        }
+
+        .order-status {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 90%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        .admin-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="admin-header">
+
+        <h1>🔐 ADMIN DASHBOARD</h1>
+
+        <h2>Clothes Clothes & Clothes</h2>
+
+        <p>
+            Welcome to your laundry control centre.
+        </p>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="admin-nav">
+
+        <button onclick="showSection('users')">
+            👥 Users
+        </button>
+
+        <button onclick="showSection('orders')">
+            📋 Orders
+        </button>
+
+        <button onclick="showSection('settings')">
+            ⚙️ Settings
+        </button>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="dashboard">
+
+        <div class="stat">
+
+            <div class="stat-icon">📋</div>
+
+            <div class="stat-number" id="total">
+                0
+            </div>
+
+            <p>Total Orders</p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">🧺</div>
+
+            <div class="stat-number" id="collected">
+                0
+            </div>
+
+            <p>Collected</p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">🧼</div>
+
+            <div class="stat-number" id="washed">
+                0
+            </div>
+
+            <p>Washed</p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">📦</div>
+
+            <div class="stat-number" id="ready">
+                0
+            </div>
+
+            <p>Ready</p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">✅</div>
+
+            <div class="stat-number" id="completed">
+                0
+            </div>
+
+            <p>Completed</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- USERS -->
+
+    <div class="admin-section" id="usersSection">
+
+        <h2>👥 Manage Family Accounts</h2>
+
+        <p>
+            Add, rename, change passwords, or remove accounts.
+        </p>
+
+
+        <h3>➕ Add New Account</h3>
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                id="newUsername"
+                placeholder="New username"
+            >
+
+        </div>
+
+
+        <div class="input-group">
+
+            <input
+                type="password"
+                id="newPassword"
+                placeholder="New password"
+            >
+
+        </div>
+
+
+        <div class="input-group">
+
+            <select id="newRole">
+
+                <option value="user">
+                    👤 Family Member
+                </option>
+
+                <option value="admin">
+                    🔐 Admin
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button
+            class="success"
+            onclick="addUser()"
+        >
+            ➕ Create Account
+        </button>
+
+
+        <hr>
+
+
+        <h3>📋 Existing Accounts</h3>
+
+        <div id="users"></div>
+
+    </div>
+
+
+    <!-- ORDERS -->
+
+    <div
+        class="admin-section"
+        id="ordersSection"
+    >
+
+        <h2>📋 Manage Orders</h2>
+
+        <div id="orders"></div>
+
+    </div>
+
+
+    <!-- SETTINGS -->
+
+    <div
+        class="admin-section"
+        id="settingsSection"
+    >
+
+        <h2>⚙️ Admin Settings</h2>
+
+        <p>
+            Manage your website from here.
+        </p>
+
+        <button onclick="displayUsers()">
+            🔄 Refresh Users
+        </button>
+
+        <button onclick="displayOrders()">
+            🔄 Refresh Orders
+        </button>
+
+        <br><br>
+
+        <button
+            class="danger"
+            onclick="clearCompletedOrders()"
+        >
+            🗑️ Delete Completed Orders
+        </button>
+
+    </div>
+
+
+    <br>
+
+
+    <button onclick="location.href='index.html'">
+        🏠 Back Home
+    </button>
+
+    <button onclick="logout()">
+        🚪 Logout
+    </button>
+
+
+    <script>
+
+        /* =========================
+           SECURITY CHECK
+        ========================= */
+
+        if (
+            localStorage.getItem("adminLoggedIn")
+            !== "true"
+        ) {
+
+            location.href = "login.html";
+
+        }
+
+
+        /* =========================
+           ACCOUNTS
+        ========================= */
+
+        function getAccounts() {
+
+            return JSON.parse(
+                localStorage.getItem("accounts")
+            ) || {};
+
+        }
+
+
+        function saveAccounts(accounts) {
+
+            localStorage.setItem(
+                "accounts",
+                JSON.stringify(accounts)
+            );
+
+        }
+
+
+        function displayUsers() {
+
+            const accounts =
+                getAccounts();
+
+            const container =
+                document.getElementById("users");
+
+            container.innerHTML = "";
+
+
+            Object.keys(accounts).forEach(
+                username => {
+
+                    const account =
+                        accounts[username];
+
+
+                    const card =
+                        document.createElement("div");
+
+                    card.className =
+                        "user-card";
+
+
+                    card.innerHTML = `
+
+                        <h3>
+                            👤 ${username}
+                        </h3>
+
+                        <p>
+                            Role:
+                            <strong>
+                                ${account.role}
+                            </strong>
+                        </p>
+
+                        <div class="user-actions">
+
+                            <button
+                                onclick="changePassword('${username}')"
+                            >
+                                🔑 Change Password
+                            </button>
+
+                            <button
+                                onclick="renameUser('${username}')"
+                            >
+                                ✏️ Rename
+                            </button>
+
+                            ${
+                                username !== "admin"
+                                ? `
+                                <button
+                                    class="danger"
+                                    onclick="deleteUser('${username}')"
+                                >
+                                    🗑️ Delete
+                                </button>
+                                `
+                                : ""
+                            }
+
+                        </div>
+
+                    `;
+
+
+                    container.appendChild(card);
+
+                }
+            );
+
+        }
+
+
+        function addUser() {
+
+            const username =
+                document
+                    .getElementById("newUsername")
+                    .value
+                    .trim();
+
+            const password =
+                document
+                    .getElementById("newPassword")
+                    .value;
+
+            const role =
+                document
+                    .getElementById("newRole")
+                    .value;
+
+
+            if (
+                username === "" ||
+                password === ""
+            ) {
+
+                alert(
+                    "⚠️ Enter a username and password!"
+                );
+
+                return;
+
+            }
+
+
+            const accounts =
+                getAccounts();
+
+
+            if (accounts[username]) {
+
+                alert(
+                    "❌ That username already exists!"
+                );
+
+                return;
+
+            }
+
+
+            accounts[username] = {
+
+                password: password,
+
+                role: role
+
+            };
+
+
+            saveAccounts(accounts);
+
+
+            document
+                .getElementById("newUsername")
+                .value = "";
+
+            document
+                .getElementById("newPassword")
+                .value = "";
+
+
+            displayUsers();
+
+
+            alert(
+                "✅ Account created!"
+            );
+
+        }
+
+
+        function changePassword(username) {
+
+            const newPassword =
+                prompt(
+                    "🔑 Enter a new password for " +
+                    username + ":"
+                );
+
+
+            if (
+                newPassword === null ||
+                newPassword === ""
+            ) {
+
+                return;
+
+            }
+
+
+            const accounts =
+                getAccounts();
+
+
+            accounts[username].password =
+                newPassword;
+
+
+            saveAccounts(accounts);
+
+
+            alert(
+                "✅ Password changed!"
+            );
+
+        }
+
+
+        function renameUser(oldUsername) {
+
+            const newUsername =
+                prompt(
+                    "✏️ Enter the new username:",
+                    oldUsername
+                );
+
+
+            if (
+                newUsername === null ||
+                newUsername.trim() === ""
+            ) {
+
+                return;
+
+            }
+
+
+            const accounts =
+                getAccounts();
+
+
+            if (
+                accounts[newUsername]
+            ) {
+
+                alert(
+                    "❌ That username already exists!"
+                );
+
+                return;
+
+            }
+
+
+            accounts[newUsername] =
+                accounts[oldUsername];
+
+
+            delete accounts[oldUsername];
+
+
+            saveAccounts(accounts);
+
+
+            if (
+                localStorage.getItem(
+                    "userName"
+                ) === oldUsername
+            ) {
+
+                localStorage.setItem(
+                    "userName",
+                    newUsername
+                );
+
+            }
+
+
+            displayUsers();
+
+
+            alert(
+                "✅ Username changed!"
+            );
+
+        }
+
+
+        function deleteUser(username) {
+
+            if (
+                username === "admin"
+            ) {
+
+                alert(
+                    "❌ The main admin account cannot be deleted."
+                );
+
+                return;
+
+            }
+
+
+            if (
+                !confirm(
+                    "Delete the account '" +
+                    username +
+                    "'?"
+                )
+            ) {
+
+                return;
+
+            }
+
+
+            const accounts =
+                getAccounts();
+
+
+            delete accounts[username];
+
+
+            saveAccounts(accounts);
+
+
+            displayUsers();
+
+
+            alert(
+                "🗑️ Account deleted."
+            );
+
+        }
+
+
+        /* =========================
+           ORDERS
+        ========================= */
+
+        function getOrders() {
+
+            return JSON.parse(
+                localStorage.getItem("orders")
+            ) || [];
+
+        }
+
+
+        function displayOrders() {
+
+            const orders =
+                getOrders();
+
+            const container =
+                document.getElementById("orders");
+
+            container.innerHTML = "";
+
+
+            document.getElementById("total")
+                .innerText =
+                orders.length;
+
+
+            document.getElementById("collected")
+                .innerText =
+                orders.filter(
+                    o =>
+                    o.status ===
+                    "🟡 Collected"
+                ).length;
+
+
+            document.getElementById("washed")
+                .innerText =
+                orders.filter(
+                    o =>
+                    o.status ===
+                    "🧼 Washed Clothes"
+                ).length;
+
+
+            document.getElementById("ready")
+                .innerText =
+                orders.filter(
+                    o =>
+                    o.status ===
+                    "🟢 Ready for Pickup"
+                ).length;
+
+
+            document.getElementById("completed")
+                .innerText =
+                orders.filter(
+                    o =>
+                    o.status ===
+                    "✅ Picked Up"
+                ).length;
+
+
+            if (
+                orders.length === 0
+            ) {
+
+                container.innerHTML =
+                    "<h3>📭 No orders yet.</h3>";
+
+                return;
+
+            }
+
+
+            orders.forEach(
+                (order, index) => {
+
+                    const card =
+                        document.createElement(
+                            "div"
+                        );
+
+                    card.className =
+                        "order-card";
+
+
+                    let action = "";
+
+
+                    if (
+                        order.status ===
+                        "🟡 Collected"
+                    ) {
+
+                        action = `
+
+                            <button onclick="
+                                changeStatus(
+                                    ${order.id},
+                                    '🧼 Washed Clothes'
+                                )
+                            ">
+                                🧼 Mark As Washed
+                            </button>
+
+                        `;
+
+                    }
+
+
+                    else if (
+                        order.status ===
+                        "🧼 Washed Clothes"
+                    ) {
+
+                        action = `
+
+                            <button onclick="
+                                changeStatus(
+                                    ${order.id},
+                                    '🟢 Ready for Pickup'
+                                )
+                            ">
+                                📦 Put In Family Room
+                            </button>
+
+                        `;
+
+                    }
+
+
+                    else if (
+                        order.status ===
+                        "🟢 Ready for Pickup"
+                    ) {
+
+                        action = `
+
+                            <p>
+                                📍 Waiting for pickup...
+                            </p>
+
+                        `;
+
+                    }
+
+
+                    else if (
+                        order.status ===
+                        "✅ Picked Up"
+                    ) {
+
+                        action = `
+
+                            <p>
+                                🎉 Order complete!
+                            </p>
+
+                            <button
+                                class="danger"
+                                onclick="
+                                    deleteOrder(
+                                        ${order.id}
+                                    )
+                                "
+                            >
+                                🗑️ Delete Order
+                            </button>
+
+                        `;
+
+                    }
+
+
+                    card.innerHTML = `
+
+                        <div class="icon">
+                            👕
+                        </div>
+
+                        <h3>
+                            Order #${index + 1}
+                        </h3>
+
+                        <p>
+                            👤
+                            <strong>
+                                ${order.name}
+                            </strong>
+                        </p>
+
+                        <p>
+                            👕 ${order.clothes}
+                        </p>
+
+                        <p>
+                            🏠 Collect from:
+                            ${order.room}
+                        </p>
+
+                        <div class="order-status">
+                            ${order.status}
+                        </div>
+
+                        ${action}
+
+                    `;
+
+
+                    container.appendChild(card);
+
+                }
+            );
+
+        }
+
+
+        function changeStatus(
+            id,
+            newStatus
+        ) {
+
+            const orders =
+                getOrders();
+
+
+            const order =
+                orders.find(
+                    order =>
+                    order.id === id
+                );
+
+
+            if (!order) return;
+
+
+            order.status =
+                newStatus;
+
+
+            localStorage.setItem(
+                "orders",
+                JSON.stringify(
+                    orders
+                )
+            );
+
+
+            displayOrders();
+
+        }
+
+
+        function deleteOrder(id) {
+
+            if (
+                !confirm(
+                    "Delete this completed order?"
+                )
+            ) {
+
+                return;
+
+            }
+
+
+            let orders =
+                getOrders();
+
+
+            orders =
+                orders.filter(
+                    order =>
+                    order.id !== id
+                );
+
+
+            localStorage.setItem(
+                "orders",
+                JSON.stringify(
+                    orders
+                )
+            );
+
+
+            displayOrders();
+
+        }
+
+
+        function clearCompletedOrders() {
+
+            if (
+                !confirm(
+                    "Delete ALL completed orders?"
+                )
+            ) {
+
+                return;
+
+            }
+
+
+            let orders =
+                getOrders();
+
+
+            orders =
+                orders.filter(
+                    order =>
+                    order.status !==
+                    "✅ Picked Up"
+                );
+
+
+            localStorage.setItem(
+                "orders",
+                JSON.stringify(
+                    orders
+                )
+            );
+
+
+            displayOrders();
+
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        function showSection(section) {
+
+            const users =
+                document.getElementById(
+                    "usersSection"
+                );
+
+            const orders =
+                document.getElementById(
+                    "ordersSection"
+                );
+
+            const settings =
+                document.getElementById(
+                    "settingsSection"
+                );
+
+
+            users.style.display =
+                "none";
+
+            orders.style.display =
+                "none";
+
+            settings.style.display =
+                "none";
+
+
+            if (
+                section === "users"
+            ) {
+
+                users.style.display =
+                    "block";
+
+            }
+
+
+            if (
+                section === "orders"
+            ) {
+
+                orders.style.display =
+                    "block";
+
+            }
+
+
+            if (
+                section === "settings"
+            ) {
+
+                settings.style.display =
+                    "block";
+
+            }
+
+        }
+
+
+        function logout() {
+
+            localStorage.removeItem(
+                "adminLoggedIn"
+            );
+
+            localStorage.removeItem(
+                "loggedIn"
+            );
+
+            localStorage.removeItem(
+                "userName"
+            );
+
+
+            location.href =
+                "login.html";
+
+        }
+
+
+        /* =========================
+           START
+        ========================= */
+
+        displayUsers();
+
+        displayOrders();
+
+        showSection("users");
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment | Clothes Clothes & Clothes</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <h1>💳 PAYMENT</h1>
+
+    <h2>Almost There!</h2>
+
+    <p>Complete your family laundry request below.</p>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="icon">🚚</div>
+
+            <h3>Delivery</h3>
+
+            <p>Deliver To My Room</p>
+
+            <p><strong>£0.50</strong></p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">💷</div>
+
+            <h3>Payment</h3>
+
+            <p>Select how you'll pay:</p>
+
+            <br>
+
+            <select id="paymentMethod">
+
+                <option value="Cash">💷 Cash</option>
+
+                <option value="Family Payment">👨‍👩‍👧 Family Payment</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <h2>Total: £0.50</h2>
+
+    <button onclick="completePayment()">
+        ✅ Confirm Payment
+    </button>
+
+    <br><br>
+
+    <button onclick="location.href='deliver.html'">
+        ← Back To Delivery
+    </button>
+
+    <br><br>
+
+    <button onclick="location.href='index.html'">
+        🏠 Back Home
+    </button>
+
+
+    <script>
+
+        function completePayment() {
+
+            const method =
+                document.getElementById("paymentMethod").value;
+
+            alert(
+                "✅ PAYMENT CONFIRMED!\n\n" +
+                "💷 Amount: £0.50\n" +
+                "💳 Method: " + method + "\n\n" +
+                "🚚 Your delivery has been requested!"
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Family Room | Clothes Clothes & Clothes</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <h1>📦 FAMILY ROOM</h1>
+
+    <h2>Clean Clothes & Orders</h2>
+
+    <p>Find your order and confirm when you've picked it up.</p>
+
+    <div id="orders"></div>
+
+    <br>
+
+    <button onclick="location.href='index.html'">
+        🏠 Back Home
+    </button>
+
+
+    <script>
+
+        let orders =
+            JSON.parse(localStorage.getItem("orders")) || [];
+
+        const ordersContainer =
+            document.getElementById("orders");
+
+
+        function displayOrders() {
+
+            ordersContainer.innerHTML = "";
+
+            if (orders.length === 0) {
+
+                ordersContainer.innerHTML =
+                    "<h3>📭 No orders yet!</h3>";
+
+                return;
+            }
+
+
+            orders.forEach((order, index) => {
+
+                const card =
+                    document.createElement("div");
+
+                card.className = "card";
+
+                card.innerHTML = `
+
+                    <div class="icon">👕</div>
+
+                    <h3>Order #${index + 1}</h3>
+
+                    <p><strong>👤 ${order.name}</strong></p>
+
+                    <p>👕 ${order.clothes}</p>
+
+                    <p>🏠 Collection: ${order.room}</p>
+
+                    <br>
+
+                    <p><strong>Status:</strong></p>
+
+                    <h3>${order.status}</h3>
+
+                    <br>
+
+                    ${
+                        order.status === "🟢 Ready for Pickup"
+
+                        ?
+
+                        `<button onclick="confirmPickup(${order.id})">
+                            ✅ I've Picked Up My Clothes
+                        </button>`
+
+                        :
+
+                        `<p>⏳ Waiting for your clothes to be ready.</p>`
+                    }
+
+                `;
+
+                ordersContainer.appendChild(card);
+
+            });
+
+        }
+
+
+        function confirmPickup(id) {
+
+            const order =
+                orders.find(order => order.id === id);
+
+            if (!order) return;
+
+            order.status = "✅ Picked Up";
+
+            localStorage.setItem(
+                "orders",
+                JSON.stringify(orders)
+            );
+
+            alert(
+                "🎉 Pickup Confirmed!\n\n" +
+                "Thanks, " + order.name + "!"
+            );
+
+            displayOrders();
+
+        }
+
+
+        displayOrders();
+
+    </script>
+
+</body>
+
+</html>

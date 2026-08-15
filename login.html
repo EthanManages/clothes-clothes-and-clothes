@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Clothes Clothes & Clothes</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <h1>CLOTHES CLOTHES & CLOTHES</h1>
+
+    <h2>🔐 Login</h2>
+
+    <p>Login to your family account.</p>
+
+    <div class="card">
+
+        <h3>Username</h3>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter username"
+        >
+
+        <h3>Password</h3>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+        >
+
+        <br><br>
+
+        <button onclick="login()">
+            🔐 Login
+        </button>
+
+    </div>
+
+    <br>
+
+    <button onclick="location.href='index.html'">
+        ⬅ Back Home
+    </button>
+
+
+    <script>
+
+        // Get saved accounts
+        function getAccounts() {
+
+            let accounts =
+                JSON.parse(
+                    localStorage.getItem("accounts")
+                );
+
+            // Create the accounts the first time
+            if (!accounts) {
+
+                accounts = {
+
+                    "admin": {
+                        password: "1234",
+                        role: "admin"
+                    },
+
+                    "mum": {
+                        password: "mum123",
+                        role: "user"
+                    },
+
+                    "sister": {
+                        password: "sister123",
+                        role: "user"
+                    }
+
+                };
+
+                localStorage.setItem(
+                    "accounts",
+                    JSON.stringify(accounts)
+                );
+
+            }
+
+            return accounts;
+
+        }
+
+
+        function login() {
+
+            const username =
+                document
+                    .getElementById("username")
+                    .value
+                    .trim();
+
+            const password =
+                document
+                    .getElementById("password")
+                    .value;
+
+
+            if (
+                username === "" ||
+                password === ""
+            ) {
+
+                alert(
+                    "⚠️ Please enter your username and password!"
+                );
+
+                return;
+
+            }
+
+
+            const accounts = getAccounts();
+
+            const account =
+                accounts[username];
+
+
+            // Check username
+            if (!account) {
+
+                alert(
+                    "❌ Username not found!"
+                );
+
+                return;
+
+            }
+
+
+            // Check password
+            if (
+                account.password !== password
+            ) {
+
+                alert(
+                    "❌ Incorrect password!"
+                );
+
+                return;
+
+            }
+
+
+            // Successful login
+            localStorage.setItem(
+                "userName",
+                username
+            );
+
+            localStorage.setItem(
+                "loggedIn",
+                "true"
+            );
+
+
+            // Admin login
+            if (
+                account.role === "admin"
+            ) {
+
+                localStorage.setItem(
+                    "adminLoggedIn",
+                    "true"
+                );
+
+            } else {
+
+                localStorage.removeItem(
+                    "adminLoggedIn"
+                );
+
+            }
+
+
+          alert(
+    "Welcome, " +
+    username +
+    "!"
+);
+
+if (account.role === "admin") {
+
+    location.href = "admin.html";
+
+} else {
+
+    location.href = "index.html";
+
+}
+
+        }
+
+    </script>
+
+</body>
+</html>

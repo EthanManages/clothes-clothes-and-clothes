@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | Clothes Clothes & Clothes</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <h1>📦 MY ORDERS</h1>
+
+    <h2 id="welcome"></h2>
+
+    <p>Here you can see your laundry orders.</p>
+
+    <div id="orders"></div>
+
+    <br>
+
+    <button onclick="location.href='collect.html'">
+        🧺 Collect My Clothes
+    </button>
+
+    <button onclick="location.href='deliver.html'">
+        🚚 Deliver To My Room
+    </button>
+
+    <br><br>
+
+    <button onclick="location.href='index.html'">
+        🏠 Back Home
+    </button>
+
+
+    <script>
+
+        const currentUser =
+            localStorage.getItem("currentUser");
+
+        if (!currentUser) {
+
+            location.href = "login.html";
+
+        }
+
+        document.getElementById("welcome").innerText =
+            "Welcome, " + currentUser + "! 👋";
+
+
+        const orders =
+            JSON.parse(localStorage.getItem("orders")) || [];
+
+        const ordersContainer =
+            document.getElementById("orders");
+
+
+        const myOrders = orders.filter(order =>
+            order.name.toLowerCase() ===
+            currentUser.toLowerCase()
+        );
+
+
+        if (myOrders.length === 0) {
+
+            ordersContainer.innerHTML =
+                "<h3>📭 You don't have any orders yet.</h3>";
+
+        } else {
+
+            myOrders.forEach((order, index) => {
+
+                const card =
+                    document.createElement("div");
+
+                card.className = "card";
+
+                card.innerHTML = `
+
+                    <div class="icon">👕</div>
+
+                    <h3>My Order #${index + 1}</h3>
+
+                    <p>👕 ${order.clothes}</p>
+
+                    <p>🏠 Collection: ${order.room}</p>
+
+                    <br>
+
+                    <h3>${order.status}</h3>
+
+                    ${
+                        order.status === "🟢 Ready for Pickup"
+
+                        ?
+
+                        `<br>
+                         <p>📍 Your clothes are in the Family Room.</p>
+
+                         <button onclick="confirmPickup(${order.id})">
+                            ✅ I've Picked Up My Clothes
+                         </button>`
+
+                        :
+
+                        ""
+                    }
+
+                `;
+
+                ordersContainer.appendChild(card);
+
+            });
+
+        }
+
+
+        function confirmPickup(id) {
+
+            const allOrders =
+                JSON.parse(localStorage.getItem("orders")) || [];
+
+            const order =
+                allOrders.find(order => order.id === id);
+
+            if (!order) return;
+
+            order.status = "✅ Picked Up";
+
+            localStorage.setItem(
+                "orders",
+                JSON.stringify(allOrders)
+            );
+
+            alert("🎉 Pickup confirmed!");
+
+            location.reload();
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deliver To My Room</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <h1>🚚 DELIVER TO MY ROOM</h1>
+
+    <h2>Fresh Clothes. Straight To Your Room.</h2>
+
+    <p>Fill this in and I'll bring your clean clothes to you.</p>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="icon">🏠</div>
+
+            <h3>Which Room?</h3>
+
+            <input
+                type="text"
+                id="room"
+                placeholder="e.g. My bedroom"
+            >
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">👕</div>
+
+            <h3>What Clothes?</h3>
+
+            <textarea
+                id="clothes"
+                placeholder="e.g. School uniform, T-shirt..."
+            ></textarea>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">📝</div>
+
+            <h3>Extra Notes</h3>
+
+            <textarea
+                id="notes"
+                placeholder="Anything else?"
+            ></textarea>
+
+        </div>
+
+    </div>
+
+    <h2>Delivery</h2>
+
+    <p>Delivery is <strong>£0.50</strong>.</p>
+
+    <button onclick="goToPayment()">
+    🚚 Continue To Payment — £0.50
+</button>
+    <br><br>
+
+    <button onclick="location.href='index.html'">
+        🏠 Back Home
+    </button>
+
+
+    <script>
+function goToPayment() {
+    location.href = "payment.html";
+}
+        function requestDelivery() {
+
+            const room = document.getElementById("room").value;
+            const clothes = document.getElementById("clothes").value;
+
+            if (room === "" || clothes === "") {
+
+                alert("⚠️ Please fill in your room and clothes.");
+
+                return;
+            }
+
+            alert(
+                "✅ Delivery Requested!\n\n" +
+                "🏠 Room: " + room + "\n" +
+                "👕 Clothes: " + clothes + "\n\n" +
+                "💷 Delivery: £0.50"
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>
