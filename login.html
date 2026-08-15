@@ -51,115 +51,90 @@
         ⬅ Back Home
     </button>
 
+<script type="module">
 
-    <script>
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
 
-        // Get saved accounts
-        function getAccounts() {
+    import {
+        getAuth,
+        signInWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
 
-            let accounts =
-                JSON.parse(
-                    localStorage.getItem("accounts")
-                );
 
-            // Create the accounts the first time
-            if (!accounts) {
+    const firebaseConfig = {
 
-                accounts = {
+        apiKey: "AIzaSyDQvPW7R8lHrmNI0bGwvRT4Sbg8K02t_3Q",
 
-                    "admin": {
-                        password: "1234",
-                        role: "admin"
-                    },
+        authDomain:
+            "clothes-clothes-and-clothes.firebaseapp.com",
 
-                    "mum": {
-                        password: "mum123",
-                        role: "user"
-                    },
+        projectId:
+            "clothes-clothes-and-clothes",
 
-                    "sister": {
-                        password: "sister123",
-                        role: "user"
-                    }
+        storageBucket:
+            "clothes-clothes-and-clothes.firebasestorage.app",
 
-                };
+        messagingSenderId:
+            "81788385223",
 
-                localStorage.setItem(
-                    "accounts",
-                    JSON.stringify(accounts)
-                );
+        appId:
+            "1:81788385223:web:e7a86a452162c4d7aa8be2"
 
-            }
+    };
 
-            return accounts;
+
+    const app =
+        initializeApp(firebaseConfig);
+
+    const auth =
+        getAuth(app);
+
+
+    window.login = async function () {
+
+        const email =
+            document
+                .getElementById("username")
+                .value
+                .trim();
+
+        const password =
+            document
+                .getElementById("password")
+                .value;
+
+
+        if (
+            email === "" ||
+            password === ""
+        ) {
+
+            alert(
+                "⚠️ Please enter your email and password!"
+            );
+
+            return;
 
         }
 
 
-        function login() {
+        try {
 
-            const username =
-                document
-                    .getElementById("username")
-                    .value
-                    .trim();
-
-            const password =
-                document
-                    .getElementById("password")
-                    .value;
-
-
-            if (
-                username === "" ||
-                password === ""
-            ) {
-
-                alert(
-                    "⚠️ Please enter your username and password!"
+            const userCredential =
+                await signInWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
                 );
 
-                return;
 
-            }
-
-
-            const accounts = getAccounts();
-
-            const account =
-                accounts[username];
+            const user =
+                userCredential.user;
 
 
-            // Check username
-            if (!account) {
-
-                alert(
-                    "❌ Username not found!"
-                );
-
-                return;
-
-            }
-
-
-            // Check password
-            if (
-                account.password !== password
-            ) {
-
-                alert(
-                    "❌ Incorrect password!"
-                );
-
-                return;
-
-            }
-
-
-            // Successful login
             localStorage.setItem(
                 "userName",
-                username
+                user.email
             );
 
             localStorage.setItem(
@@ -168,9 +143,9 @@
             );
 
 
-            // Admin login
+            // Your Firebase admin account
             if (
-                account.role === "admin"
+                user.email === "lowkeychamber@gmail.com"
             ) {
 
                 localStorage.setItem(
@@ -178,34 +153,64 @@
                     "true"
                 );
 
+                alert(
+                    "Welcome, Admin! 👑"
+                );
+
+                location.href =
+                    "admin.html";
+
             } else {
 
                 localStorage.removeItem(
                     "adminLoggedIn"
                 );
 
+                alert(
+                    "Welcome! 👋"
+                );
+
+                location.href =
+                    "index.html";
+
             }
 
 
-          alert(
-    "Welcome, " +
-    username +
-    "!"
-);
+        } catch (error) {
 
-if (account.role === "admin") {
+            console.error(error);
 
-    location.href = "admin.html";
+            if (
+                error.code ===
+                "auth/invalid-credential"
+            ) {
 
-} else {
+                alert(
+                    "❌ Incorrect email or password."
+                );
 
-    location.href = "index.html";
+            } else if (
+                error.code ===
+                "auth/invalid-email"
+            ) {
 
-}
+                alert(
+                    "❌ Please enter a valid email address."
+                );
+
+            } else {
+
+                alert(
+                    "❌ Login failed. Please try again."
+                );
+
+            }
 
         }
 
-    </script>
+    };
+
+</script>
 
 </body>
 </html>
