@@ -55,6 +55,27 @@
     <p>Delivery is <strong>£0.50</strong>.</p>
 
     <button>💳 Continue to Payment</button>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+  import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-messaging.js";
 
+  const firebaseConfig = {
+    apiKey: "AIzaSyDQvPW7R8lHrmNI0bGwvRT4Sbg8K02t_3Q",
+    authDomain: "clothes-clothes-and-clothes.firebaseapp.com",
+    projectId: "clothes-clothes-and-clothes",
+    storageBucket: "clothes-clothes-and-clothes.firebasestorage.app",
+    messagingSenderId: "81788385223",
+    appId: "1:81788385223:web:e7a86a452162c4d7aa8be2"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const messaging = getMessaging(app);
+
+  Notification.requestPermission().then((permission) => {
+    if (permission === "granted") {
+      console.log("Notifications allowed!");
+    }
+  });
+</script>
 </body>
 </html>
