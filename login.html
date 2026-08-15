@@ -1,5 +1,7 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
@@ -21,12 +23,12 @@
 
     <div class="card">
 
-  <h3>Email</h3>
+        <h3>Email</h3>
 
         <input
-            type="text"
+            type="email"
             id="username"
-            placeholder="Enter email"it "
+            placeholder="Enter email"
         >
 
         <h3>Password</h3>
@@ -51,166 +53,216 @@
         ⬅ Back Home
     </button>
 
-<script type="module">
 
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+    <script type="module">
 
-    import {
-        getAuth,
-        signInWithEmailAndPassword
-    } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+        import {
+            initializeApp
+        } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
 
-
-    const firebaseConfig = {
-
-        apiKey: "AIzaSyDQvPW7R8lHrmNI0bGwvRT4Sbg8K02t_3Q",
-
-        authDomain:
-            "clothes-clothes-and-clothes.firebaseapp.com",
-
-        projectId:
-            "clothes-clothes-and-clothes",
-
-        storageBucket:
-            "clothes-clothes-and-clothes.firebasestorage.app",
-
-        messagingSenderId:
-            "81788385223",
-
-        appId:
-            "1:81788385223:web:e7a86a452162c4d7aa8be2"
-
-    };
+        import {
+            getAuth,
+            signInWithEmailAndPassword
+        } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
 
 
-    const app =
-        initializeApp(firebaseConfig);
+        const firebaseConfig = {
 
-    const auth =
-        getAuth(app);
+            apiKey:
+                "AIzaSyDQvPW7R8lHrmNI0bGwvRT4Sbg8K02t_3Q",
 
+            authDomain:
+                "clothes-clothes-and-clothes.firebaseapp.com",
 
-    window.login = async function () {
+            projectId:
+                "clothes-clothes-and-clothes",
 
-        const email =
-            document
-                .getElementById("username")
-                .value
-                .trim();
+            storageBucket:
+                "clothes-clothes-and-clothes.firebasestorage.app",
 
-        const password =
-            document
-                .getElementById("password")
-                .value;
+            messagingSenderId:
+                "81788385223",
 
+            appId:
+                "1:81788385223:web:e7a86a452162c4d7aa8be2"
 
-        if (
-            email === "" ||
-            password === ""
-        ) {
-
-            alert(
-                "⚠️ Please enter your email and password!"
-            );
-
-            return;
-
-        }
+        };
 
 
-        try {
+        const app =
+            initializeApp(firebaseConfig);
 
-            const userCredential =
-                await signInWithEmailAndPassword(
-                    auth,
-                    email,
-                    password
-                );
+        const auth =
+            getAuth(app);
 
 
-            const user =
-                userCredential.user;
+        // Family accounts and their roles
+        const accounts = {
+
+            "lowkeychamber@gmail.com": "admin",
+
+            "mumclothes@gmail.com": "mum",
+
+            "dadclothes@gmail.com": "dad",
+
+            "hazelclothes@gmail.com": "hazel"
+
+        };
 
 
-            localStorage.setItem(
-                "userName",
-                user.email
-            );
+        window.login = async function () {
 
-            localStorage.setItem(
-                "loggedIn",
-                "true"
-            );
+            const email =
+                document
+                    .getElementById("username")
+                    .value
+                    .trim()
+                    .toLowerCase();
+
+            const password =
+                document
+                    .getElementById("password")
+                    .value;
 
 
-            // Your Firebase admin account
             if (
-                user.email === "lowkeychamber@gmail.com"
+                email === "" ||
+                password === ""
             ) {
 
+                alert(
+                    "⚠️ Please enter your email and password!"
+                );
+
+                return;
+
+            }
+
+
+            // Make sure the email is one of your family accounts
+            if (!accounts[email]) {
+
+                alert(
+                    "❌ This email is not a family account."
+                );
+
+                return;
+
+            }
+
+
+            try {
+
+                const userCredential =
+                    await signInWithEmailAndPassword(
+                        auth,
+                        email,
+                        password
+                    );
+
+
+                const user =
+                    userCredential.user;
+
+
+                const role =
+                    accounts[user.email];
+
+
                 localStorage.setItem(
-                    "adminLoggedIn",
+                    "userName",
+                    user.email
+                );
+
+                localStorage.setItem(
+                    "userRole",
+                    role
+                );
+
+                localStorage.setItem(
+                    "loggedIn",
                     "true"
                 );
 
-                alert(
-                    "Welcome, Admin! 👑"
-                );
 
-                location.href =
-                    "admin.html";
+                if (role === "admin") {
 
-            } else {
+                    localStorage.setItem(
+                        "adminLoggedIn",
+                        "true"
+                    );
 
-                localStorage.removeItem(
-                    "adminLoggedIn"
-                );
+                    alert(
+                        "Welcome, Admin! 👑"
+                    );
 
-                alert(
-                    "Welcome! 👋"
-                );
+                    location.href =
+                        "admin.html";
 
-                location.href =
-                    "index.html";
+                } else {
+
+                    localStorage.removeItem(
+                        "adminLoggedIn"
+                    );
+
+                    const displayName =
+                        role.charAt(0).toUpperCase() +
+                        role.slice(1);
+
+                    alert(
+                        "Welcome, " +
+                        displayName +
+                        "! 👋"
+                    );
+
+                    location.href =
+                        "index.html";
+
+                }
+
+
+            } catch (error) {
+
+                console.error(error);
+
+
+                if (
+                    error.code ===
+                    "auth/invalid-credential"
+                ) {
+
+                    alert(
+                        "❌ Incorrect email or password."
+                    );
+
+                }
+
+                else if (
+                    error.code ===
+                    "auth/invalid-email"
+                ) {
+
+                    alert(
+                        "❌ Please enter a valid email address."
+                    );
+
+                }
+
+                else {
+
+                    alert(
+                        "❌ Login failed. Please try again."
+                    );
+
+                }
 
             }
 
+        };
 
-        } catch (error) {
-
-            console.error(error);
-
-            if (
-                error.code ===
-                "auth/invalid-credential"
-            ) {
-
-                alert(
-                    "❌ Incorrect email or password."
-                );
-
-            } else if (
-                error.code ===
-                "auth/invalid-email"
-            ) {
-
-                alert(
-                    "❌ Please enter a valid email address."
-                );
-
-            } else {
-
-                alert(
-                    "❌ Login failed. Please try again."
-                );
-
-            }
-
-        }
-
-    };
-
-</script>
+    </script>
 
 </body>
+
 </html>
+```
